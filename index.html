@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habesha Games</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #081326;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+  background: #10264a;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: bold;
+  color: #ffc83d;
+}
+
+.subtitle { color: #b9c9df; }
+
+.wallet {
+  margin: 18px;
+  padding: 18px;
+  background: #17345b;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  padding: 18px;
+}
+
+.game {
+  background: #142c4c;
+  border-radius: 16px;
+  padding: 25px 10px;
+  text-align: center;
+  border: 1px solid #29496e;
+}
+
+.icon { font-size: 42px; }
+
+button {
+  background: #ffc83d;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 25px;
+  font-weight: bold;
+}
+
+h2 { padding-left: 18px; }
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #ffc83d;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🇪🇹 HABESHA GAMES</div>
+  <p class="subtitle">Play • Compete • Win</p>
+</header>
+
+<div class="wallet">
+  <h3>👛 My Wallet</h3>
+  <h2>1,000 ETB</h2>
+  <p>Demo Balance</p>
+</div>
+
+<h2>🎮 Choose Your Game</h2>
+
+<div class="games">
+
+<div class="game">
+  <div class="icon">🎱</div>
+  <h3>BINGO</h3>
+  <button onclick="play('Bingo')">PLAY</button>
+</div>
+
+<div class="game">
+  <div class="icon">🎯</div>
+  <h3>DAMA</h3>
+  <button onclick="play('Dama')">PLAY</button>
+</div>
+
+<div class="game">
+  <div class="icon">❌⭕</div>
+  <h3>XO GAME</h3>
+  <button onclick="play('XO')">PLAY</button>
+</div>
+
+<div class="game">
+  <div class="icon">🏆</div>
+  <h3>LEADERBOARD</h3>
+  <button onclick="play('Leaderboard')">OPEN</button>
+</div>
+
+</div>
+
+<footer>
+  HABESHA GAMES 🇪🇹
+  <p>English | አማርኛ</p>
+</footer>
+
+<script>
+function play(game) {
+  alert(game + " coming soon!");
+}
+</script>
+
+</body>
+</html>

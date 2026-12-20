@@ -2,250 +2,297 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Habesha Games - Bingo</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HABESHA GAMES</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: #081326;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-}
-
-header {
-  background: #10264a;
-  padding: 20px;
-  font-size: 25px;
-  font-weight: bold;
-}
-
-.container {
-  max-width: 500px;
-  margin: auto;
-  padding: 15px;
-}
-
-button {
-  border: none;
-  padding: 13px 20px;
-  border-radius: 10px;
-  background: #e5ad36;
-  color: #081326;
-  font-size: 16px;
-  font-weight: bold;
-  margin: 5px;
-}
-
-.board {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
-  margin-top: 20px;
-}
-
-.cell {
-  background: white;
-  color: #081326;
-  border-radius: 8px;
-  padding: 15px 0;
-  font-size: 19px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.cell.marked {
-  background: #20bd75;
-  color: white;
-}
-
-.cell.free {
-  background: #e5ad36;
-}
-
-.called {
-  background: #10264a;
-  border-radius: 12px;
-  padding: 15px;
-  margin: 15px 0;
-  font-size: 22px;
-}
-
-.status {
-  color: #e5ad36;
-  font-weight: bold;
-  min-height: 25px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#081326;color:white;font-family:Arial,sans-serif}
+header{background:#10264a;padding:20px;text-align:center;border-bottom:2px solid #d9a52c}
+header h1{margin:0;color:#f0bd4c}
+header p{margin:7px 0 0;color:#ddd}
+main{max-width:650px;margin:auto;padding:18px}
+button{border:0;border-radius:10px;padding:13px;background:#e8b442;color:#111b2c;font-weight:bold;font-size:15px;cursor:pointer}
+button:disabled{opacity:.45}
+button.secondary{background:#253a59;color:white}
+.card{background:#122543;padding:20px;margin:13px 0;border-radius:15px;border:1px solid #29415f}
+.game-card{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.game-card h2{margin:0 0 5px}
+.game-card p{margin:0;color:#bdc9d9}
+.balance{color:#f0bd4c;font-size:22px;font-weight:bold}
+.hidden{display:none!important}
+h2{text-align:center}
+.top-actions{text-align:center;margin:12px}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:20px auto;max-width:390px}
+.cell{background:#fff;color:#14233c;border-radius:7px;min-height:55px;font-size:18px;font-weight:bold;padding:5px}
+.cell.marked{background:#20b978;color:white}
+.cell.free{background:#e8b442}
+.called{background:#253a59;padding:16px;text-align:center;border-radius:12px;font-size:22px}
+.dama{display:grid;grid-template-columns:repeat(8,1fr);max-width:390px;margin:20px auto;border:3px solid #d6a33b}
+.square{aspect-ratio:1;display:grid;place-items:center;font-size:clamp(17px,5vw,29px);padding:0;border-radius:0}
+.light{background:#e9d5ae}
+.dark{background:#795337}
+.selected{outline:4px solid #e8b442;outline-offset:-4px}
+.xoboard{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:330px;margin:25px auto}
+.xocell{aspect-ratio:1;background:#253a59;color:#f0bd4c;font-size:48px;border-radius:12px}
+.status{text-align:center;color:#f0bd4c;min-height:25px;font-weight:bold}
+.actions{text-align:center;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+footer{text-align:center;color:#9cacc2;padding:25px}
 </style>
 </head>
-
 <body>
 
-<header>🇪🇹 HABESHA GAMES</header>
+<header>
+<h1>🇪🇹 HABESHA GAMES</h1>
+<p>PLAY • COMPETE • WIN</p>
+</header>
 
-<div class="container">
+<main>
 
+<section id="home">
+<div class="card">
+<h3>💰 Demo Wallet</h3>
+<div class="balance">1,000 ETB</div>
+<small>Practice balance — no real money</small>
+</div>
+
+<h2>🎮 Choose Your Game</h2>
+
+<div class="card game-card">
+<div><h2>🎱 Bingo</h2><p>Number calling game</p></div>
+<button onclick="openGame('bingo')">PLAY</button>
+</div>
+
+<div class="card game-card">
+<div><h2>♟️ Dama</h2><p>Classic checkers</p></div>
+<button onclick="openGame('dama')">PLAY</button>
+</div>
+
+<div class="card game-card">
+<div><h2>❌ XO Game</h2><p>Two-player challenge</p></div>
+<button onclick="openGame('xo')">PLAY</button>
+</div>
+
+<div class="card">
+<h3>🏆 Leaderboard</h3>
+<p>Leaderboard coming soon</p>
+</div>
+<div class="actions">
+<button class="secondary" onclick="toggleLanguage()">English / አማርኛ</button>
+</div>
+</section>
+
+<section id="bingo" class="hidden">
+<div class="top-actions"><button class="secondary" onclick="home()">🏠 Home</button></div>
 <h2>🎱 BINGO</h2>
-
-<p>Room Code: <strong id="room">HB2026</strong></p>
-
-<div class="called">
-  Called Number:
-  <strong id="number">--</strong>
-</div>
-
-<p>Numbers Called: <span id="count">0</span></p>
-
-<div class="board" id="board"></div>
-
-<h3 class="status" id="status">Ready to play?</h3>
-
+<div class="called">Called Number: <strong id="called">--</strong></div>
+<p class="status" id="bingoStatus">Find the called number on your card.</p>
+<div class="board" id="bingoBoard"></div>
+<p class="status" id="bingoCount">Numbers called: 0</p>
+<div class="actions">
 <button onclick="callNumber()">Call Number</button>
-<button onclick="newGame()">New Game</button>
-
-<p>🇪🇹 Play • Compete • Win</p>
-
+<button class="secondary" onclick="newBingo()">New Game</button>
 </div>
+</section>
+
+<section id="dama" class="hidden">
+<div class="top-actions"><button class="secondary" onclick="home()">🏠 Home</button></div>
+<h2>♟️ DAMA</h2>
+<p class="status" id="damaStatus">Red's turn</p>
+<div class="dama" id="damaBoard"></div>
+<div class="actions"><button onclick="newDama()">New Game</button></div>
+<p style="text-align:center">Red 🔴 vs Black ⚫</p>
+</section>
+
+<section id="xo" class="hidden">
+<div class="top-actions"><button class="secondary" onclick="home()">🏠 Home</button></div>
+<h2>❌ XO GAME</h2>
+<p class="status" id="xoStatus">X's turn</p>
+<div class="xoboard" id="xoBoard"></div>
+<div class="actions"><button onclick="newXO()">New Game</button></div>
+</section>
+
+</main>
+<footer>🇪🇹 HABESHA GAMES</footer>
 
 <script>
-let numbers = [];
-let called = [];
-let marked = [];
-let card = [];
-
-function makeCard() {
-  let columns = [];
-
-  for (let i = 0; i < 5; i++) {
-    let min = i * 15 + 1;
-    let max = min + 14;
-
-    let list = [];
-
-    while (list.length < 5) {
-      let n = Math.floor(Math.random() * 15) + min;
-      if (!list.includes(n)) list.push(n);
-    }
-
-    columns.push(list);
-  }
-
-  card = [];
-
-  for (let r = 0; r < 5; r++) {
-    for (let c = 0; c < 5; c++) {
-      card.push(columns[c][r]);
-    }
-  }
-
-  card[12] = "FREE";
-  marked = [12];
-
-  drawBoard();
+function openGame(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+function home(){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById('home').classList.remove('hidden');
+}
+function toggleLanguage(){
+alert('Amharic language support will be added in the next update.');
 }
 
-function drawBoard() {
-  let board = document.getElementById("board");
-  board.innerHTML = "";
-
-  card.forEach((n, i) => {
-    let cell = document.createElement("div");
-
-    cell.className = "cell";
-
-    if (marked.includes(i)) {
-      cell.classList.add("marked");
-    }
-
-    if (n === "FREE") {
-      cell.classList.add("free");
-    }
-
-    cell.innerText = n;
-
-    cell.onclick = () => markCell(i);
-
-    board.appendChild(cell);
-  });
+/* BINGO */
+let bingoCard=[],calledNumbers=[],bingoMarked=[12];
+function newBingo(){
+calledNumbers=[];
+bingoMarked=[12];
+document.getElementById('called').textContent='--';
+document.getElementById('bingoStatus').textContent='Find the called number on your card.';
+document.getElementById('bingoCount').textContent='Numbers called: 0';
+let cols=[];
+for(let c=0;c<5;c++){
+let a=[];
+while(a.length<5){
+let n=c*15+1+Math.floor(Math.random()*15);
+if(!a.includes(n))a.push(n);
+}
+cols.push(a);
+}
+bingoCard=[];
+for(let r=0;r<5;r++)for(let c=0;c<5;c++)bingoCard.push(cols[c][r]);
+bingoCard[12]='FREE';
+drawBingo();
+}
+function drawBingo(){
+let board=document.getElementById('bingoBoard');
+board.innerHTML='';
+bingoCard.forEach((n,i)=>{
+let b=document.createElement('button');
+b.className='cell'+(bingoMarked.includes(i)?' marked':'')+(i===12?' free':'');
+b.textContent=n;
+b.onclick=()=>markBingo(i);
+board.appendChild(b);
+});
+}
+function callNumber(){
+if(calledNumbers.length===75)return;
+let available=Array.from({length:75},(_,i)=>i+1).filter(n=>!calledNumbers.includes(n));
+let n=available[Math.floor(Math.random()*available.length)];
+calledNumbers.push(n);
+document.getElementById('called').textContent=n;
+document.getElementById('bingoCount').textContent='Numbers called: '+calledNumbers.length;
+document.getElementById('bingoStatus').textContent='Find '+n+' on your card!';
+}
+function markBingo(i){
+if(i===12)return;
+if(!calledNumbers.includes(bingoCard[i])){
+document.getElementById('bingoStatus').textContent='This number has not been called!';
+return;
+}
+if(!bingoMarked.includes(i))bingoMarked.push(i);
+drawBingo();
+checkBingo();
+}
+function checkBingo(){
+let lines=[
+[0,1,2,3,4],[5,6,7,8,9],[10,11,12,13,14],[15,16,17,18,19],[20,21,22,23,24],
+[0,5,10,15,20],[1,6,11,16,21],[2,7,12,17,22],[3,8,13,18,23],[4,9,14,19,24],
+[0,6,12,18,24],[4,8,12,16,20]
+];
+if(lines.some(line=>line.every(i=>bingoMarked.includes(i)))){
+document.getElementById('bingoStatus').textContent='🎉 BINGO! YOU WIN!';
+}
 }
 
-function markCell(i) {
-  if (card[i] === "FREE") return;
-
-  if (!called.includes(card[i])) {
-    document.getElementById("status").innerText =
-      "Wait until this number is called!";
-    return;
-  }
-
-  if (!marked.includes(i)) {
-    marked.push(i);
-    drawBoard();
-    checkBingo();
-  }
+/* DAMA - TWO PLAYER */
+let dama=[],turn='R',selected=-1,damaOver=false;
+function newDama(){
+dama=Array(64).fill(null);
+for(let r=0;r<3;r++)for(let c=0;c<8;c++)if((r+c)%2===1)dama[r*8+c]='B';
+for(let r=5;r<8;r++)for(let c=0;c<8;c++)if((r+c)%2===1)dama[r*8+c]='R';
+turn='R';selected=-1;damaOver=false;
+document.getElementById('damaStatus').textContent="Red's turn";
+drawDama();
+}
+function drawDama(){
+let board=document.getElementById('damaBoard');
+board.innerHTML='';
+dama.forEach((piece,i)=>{
+let r=Math.floor(i/8),c=i%8;
+let b=document.createElement('button');
+b.className='square '+((r+c)%2?'dark':'light')+(selected===i?' selected':'');
+b.textContent=piece?(piece==='R'?'🔴':'⚫')+(piece.toUpperCase()!==piece?'👑':''):'';
+b.onclick=()=>damaClick(i);
+board.appendChild(b);
+});
+}
+function damaClick(i){
+if(damaOver)return;
+let r=Math.floor(i/8),c=i%8;
+if(selected<0){
+if(dama[i]&&dama[i].toUpperCase()===turn){
+selected=i;drawDama();
+}
+return;
+}
+if(dama[i]&&dama[i].toUpperCase()===turn){
+selected=i;drawDama();return;
+}
+let sr=Math.floor(selected/8),sc=selected%8;
+let dr=r-sr,dc=c-sc;
+let piece=dama[selected],king=piece!==piece.toUpperCase();
+let forward=turn==='R'?-1:1;
+if(dama[i]||Math.abs(dc)!==Math.abs(dr)||Math.abs(dr)<1||Math.abs(dr)>2){
+selected=-1;drawDama();return;
+}
+if(!king&&Math.sign(dr)!==forward&&Math.abs(dr)===1)return;
+if(Math.abs(dr)===2){
+let mid=(sr+dr/2)*8+(sc+dc/2);
+if(!dama[mid]||dama[mid].toUpperCase()===turn){return;}
+dama[mid]=null;
+}
+if(Math.abs(dr)===1||Math.abs(dr)===2){
+dama[i]=piece;
+dama[selected]=null;
+if((turn==='R'&&r===0)||(turn==='B'&&r===7))dama[i]=piece.toUpperCase();
+selected=-1;
+turn=turn==='R'?'B':'R';
+let red=dama.some(x=>x&&x.toUpperCase()==='R');
+let black=dama.some(x=>x&&x.toUpperCase()==='B');
+if(!red||!black){
+damaOver=true;
+document.getElementById('damaStatus').textContent=red?'🔴 RED WINS!':'⚫ BLACK WINS!';
+}else{
+document.getElementById('damaStatus').textContent=(turn==='R'?'Red':'Black')+"'s turn";
+}
+drawDama();
+}
 }
 
-function callNumber() {
-  if (called.length === 75) {
-    document.getElementById("status").innerText =
-      "All numbers have been called!";
-    return;
-  }
-
-  let available = [];
-
-  for (let i = 1; i <= 75; i++) {
-    if (!called.includes(i)) available.push(i);
-  }
-
-  let n = available[Math.floor(Math.random() * available.length)];
-
-  called.push(n);
-
-  document.getElementById("number").innerText = n;
-  document.getElementById("count").innerText = called.length;
-  document.getElementById("status").innerText = "Find number " + n;
-
+/* XO */
+let xo=[],xoTurn='X',xoOver=false;
+function newXO(){
+xo=Array(9).fill('');
+xoTurn='X';xoOver=false;
+document.getElementById('xoStatus').textContent="X's turn";
+drawXO();
 }
-
-function checkBingo() {
-  let lines = [
-    [0,1,2,3,4],
-    [5,6,7,8,9],
-    [10,11,12,13,14],
-    [15,16,17,18,19],
-    [20,21,22,23,24],
-    [0,5,10,15,20],
-    [1,6,11,16,21],
-    [2,7,12,17,22],
-    [3,8,13,18,23],
-    [4,9,14,19,24],
-    [0,6,12,18,24],
-    [4,8,12,16,20]
-  ];
-
-  for (let line of lines) {
-    if (line.every(i => marked.includes(i))) {
-      document.getElementById("status").innerText =
-        "🎉 BINGO! YOU WIN!";
-      return;
-    }
-  }
+function drawXO(){
+let board=document.getElementById('xoBoard');
+board.innerHTML='';
+xo.forEach((v,i)=>{
+let b=document.createElement('button');
+b.className='xocell';
+b.textContent=v;
+b.onclick=()=>playXO(i);
+board.appendChild(b);
+});
 }
-
-function newGame() {
-  called = [];
-  document.getElementById("number").innerText = "--";
-  document.getElementById("count").innerText = "0";
-  document.getElementById("status").innerText = "New game started!";
-  makeCard();
+function playXO(i){
+if(xoOver||xo[i])return;
+xo[i]=xoTurn;
+let wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+drawXO();
+if(wins.some(line=>line.every(n=>xo[n]===xoTurn))){
+document.getElementById('xoStatus').textContent=xoTurn+' WINS! 🎉';
+xoOver=true;return;
 }
-
-makeCard();
+if(xo.every(Boolean)){
+document.getElementById('xoStatus').textContent="It's a draw!";
+xoOver=true;return;
+}
+xoTurn=xoTurn==='X'?'O':'X';
+document.getElementById('xoStatus').textContent=xoTurn+"'s turn";
+}
+newBingo();
+newDama();
+newXO();
 </script>
-
 </body>
 </html>

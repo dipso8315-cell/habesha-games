@@ -7,25 +7,79 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101827;color:white;font-family:Arial;text-align:center}
-header{background:#172b45;padding:25px}
-h1{color:#ffd43b;margin:5px}
-.balance{background:#263c57;padding:15px;margin:15px;border-radius:12px}
-button{border:0;border-radius:10px;padding:13px;margin:6px;font-size:16px;cursor:pointer}
-.card{background:#20334d;margin:15px;padding:25px;border-radius:15px}
-.card button{background:#ffd43b;width:90%;font-weight:bold}
-.screen{display:none;padding:15px}
+header{background:#172b45;padding:20px}
+h1{color:#ffd43b}
+.screen{display:none;padding:12px}
 .active{display:block}
-.home{background:#ffd43b;font-weight:bold}
+.card{background:#20334d;margin:14px auto;padding:22px;border-radius:15px;max-width:500px}
+button{border:0;border-radius:10px;padding:13px;margin:5px;font-size:16px;cursor:pointer}
+.card button,.action{background:#ffd43b;font-weight:bold}
+.homebtn{background:#ffd43b;font-weight:bold}
+.balance{background:#263c57;padding:15px;margin:15px;border-radius:12px}
 #bingoBoard{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:350px;margin:20px auto}
-.cell{background:#fff;color:#172b45;padding:15px 2px;border-radius:6px;font-weight:bold}
+.cell{background:white;color:#172b45;padding:15px 2px}
 .marked{background:#21b36b;color:white}
 #damaBoard{display:grid;grid-template-columns:repeat(8,1fr);max-width:360px;margin:20px auto}
-.square{aspect-ratio:1;background:#f0d9b5;display:grid;place-items:center;font-size:27px}
+.square{aspect-ratio:1;background:#f0d9b5;display:grid;place-items:center;font-size:25px}
 .dark{background:#805333}
-.piece{cursor:pointer}
 .selected{outline:4px solid yellow}
-#xoBoard{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:300px;margin:25px auto}
-.xocell{background:white;color:#172b45;height:90px;font-size:38px;font-weight:bold}
+#xoBoard{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:300px;margin:20px auto}
+.xocell{height:90px;font-size:38px;color:#172b45;background:white}
+
+/* LUDO */
+#ludoBoard{
+width:min(94vw,480px);
+aspect-ratio:1;
+margin:15px auto;
+display:grid;
+grid-template-columns:repeat(15,1fr);
+grid-template-rows:repeat(15,1fr);
+border:3px solid #263c57;
+background:white;
+}
+.lcell{border:1px solid #aab1ba;display:flex;align-items:center;justify-content:center;position:relative;min-width:0;min-height:0}
+.blue{background:#28a8f4}
+.red{background:#ed202b}
+.green{background:#08a65b}
+.yellow{background:#ffd21c}
+.path{background:white}
+.laneB{background:#28a8f4}
+.laneR{background:#ed202b}
+.laneG{background:#08a65b}
+.laneY{background:#ffd21c}
+.center{background:conic-gradient(#ed202b 0 25%,#08a65b 0 50%,#ffd21c 0 75%,#28a8f4 0)}
+.base{
+position:absolute;
+width:76%;
+height:76%;
+background:white;
+border-radius:12%;
+display:grid;
+grid-template-columns:1fr 1fr;
+place-items:center;
+padding:5%;
+}
+.token{
+width:65%;
+aspect-ratio:1;
+border-radius:50%;
+border:2px solid #222;
+cursor:pointer;
+box-shadow:0 2px 3px #555;
+}
+.token.blue{background:#28a8f4}
+.token.red{background:#ed202b}
+.token.green{background:#08a65b}
+.token.yellow{background:#ffd21c}
+.token.selected{outline:4px solid #111}
+.dice{
+font-size:55px;
+background:#08a65b;
+color:white;
+padding:12px 25px;
+border-radius:18px;
+border:4px solid #075e35;
+}
 </style>
 </head>
 <body>
@@ -37,51 +91,62 @@ button{border:0;border-radius:10px;padding:13px;margin:6px;font-size:16px;cursor
 
 <div id="home" class="screen active">
 <div class="balance">💰 Demo Balance: 1,000 ETB</div>
-<h2>Choose Your Game</h2>
+<h2>CHOOSE YOUR GAME</h2>
 
-<div class="card">
-<h2>🎱 BINGO</h2>
-<p>Play Bingo</p>
-<button onclick="openGame('bingo')">PLAY BINGO</button>
+<div class="card"><h2>🎱 BINGO</h2>
+<button onclick="openGame('bingo')">PLAY BINGO</button></div>
+
+<div class="card"><h2>🏁 DAMA</h2>
+<button onclick="openGame('dama')">PLAY DAMA</button></div>
+
+<div class="card"><h2>❌ XO</h2>
+<button onclick="openGame('xo')">PLAY XO</button></div>
+
+<div class="card"><h2>🎲 LUDO</h2>
+<p>Four colours • Four players</p>
+<button onclick="openGame('ludo')">PLAY LUDO</button></div>
 </div>
 
-<div class="card">
-<h2>🏁 DAMA</h2>
-<p>Play Dama</p>
-<button onclick="openGame('dama')">PLAY DAMA</button>
-</div>
-
-<div class="card">
-<h2>❌ XO</h2>
-<p>Play Tic Tac Toe</p>
-<button onclick="openGame('xo')">PLAY XO</button>
-</div>
-</div>
-
+<!-- BINGO -->
 <div id="bingo" class="screen">
 <h2>🎱 BINGO</h2>
-<p id="called">Press CALL NUMBER to start</p>
+<p id="called">Ready!</p>
 <div id="bingoBoard"></div>
-<button onclick="callNumber()">CALL NUMBER</button>
-<button onclick="checkBingo()">CHECK BINGO</button>
+<button class="action" onclick="callNumber()">CALL NUMBER</button>
+<button onclick="newBingo()">NEW GAME</button>
 <p id="bingoMessage"></p>
-<button class="home" onclick="goHome()">HOME</button>
+<button class="homebtn" onclick="goHome()">HOME</button>
 </div>
 
+<!-- DAMA -->
 <div id="dama" class="screen">
 <h2>🏁 DAMA</h2>
 <p id="damaTurn">Red's turn</p>
 <div id="damaBoard"></div>
 <button onclick="resetDama()">NEW GAME</button>
-<button class="home" onclick="goHome()">HOME</button>
+<button class="homebtn" onclick="goHome()">HOME</button>
 </div>
 
+<!-- XO -->
 <div id="xo" class="screen">
 <h2>❌ XO</h2>
 <p id="xoTurn">X's turn</p>
 <div id="xoBoard"></div>
 <button onclick="resetXO()">NEW GAME</button>
-<button class="home" onclick="goHome()">HOME</button>
+<button class="homebtn" onclick="goHome()">HOME</button>
+</div>
+
+<!-- LUDO -->
+<div id="ludo" class="screen">
+<h2>🎲 HABESHA LUDO</h2>
+<p id="ludoTurn">Blue's turn</p>
+<div id="ludoBoard"></div>
+<p id="diceResult">Roll the dice!</p>
+<button class="dice" onclick="rollDice()">🎲</button>
+<p>Roll a 6 to bring a token out of home.</p>
+<p id="ludoMessage"></p>
+<button onclick="resetLudo()">NEW GAME</button>
+<button class="homebtn" onclick="goHome()">HOME</button>
 </div>
 
 <script>
@@ -96,57 +161,48 @@ let bingoNumbers=[],calledNumbers=[];
 function newBingo(){
 bingoNumbers=Array.from({length:25},(_,i)=>i+1).sort(()=>Math.random()-.5);
 calledNumbers=[];
-document.getElementById('called').textContent='Ready to play!';
+document.getElementById('called').textContent='Ready!';
 document.getElementById('bingoMessage').textContent='';
 let board=document.getElementById('bingoBoard');
 board.innerHTML='';
 bingoNumbers.forEach(n=>{
 let c=document.createElement('button');
-c.className='cell';
-c.textContent=n;
+c.className='cell';c.textContent=n;
 c.onclick=()=>c.classList.toggle('marked');
 board.appendChild(c);
 });
 }
 function callNumber(){
-let available=Array.from({length:25},(_,i)=>i+1).filter(n=>!calledNumbers.includes(n));
-if(!available.length){document.getElementById('called').textContent='All numbers called!';return}
-let n=available[Math.floor(Math.random()*available.length)];
+let a=Array.from({length:25},(_,i)=>i+1).filter(n=>!calledNumbers.includes(n));
+if(!a.length)return;
+let n=a[Math.floor(Math.random()*a.length)];
 calledNumbers.push(n);
-document.getElementById('called').textContent='Called number: '+n;
+document.getElementById('called').textContent='Called: '+n;
 }
 function checkBingo(){
-let cells=[...document.querySelectorAll('#bingoBoard .cell')];
-let marked=cells.map(c=>c.classList.contains('marked'));
-let wins=[
-[0,1,2,3,4],[5,6,7,8,9],[10,11,12,13,14],
-[15,16,17,18,19],[20,21,22,23,24],
-[0,5,10,15,20],[1,6,11,16,21],[2,7,12,17,22],
-[3,8,13,18,23],[4,9,14,19,24],
-[0,6,12,18,24],[4,8,12,16,20]
-];
-let won=wins.some(line=>line.every(i=>marked[i]));
-document.getElementById('bingoMessage').textContent=won?'🎉 BINGO! You have a line!':'Keep playing!';
+let c=[...document.querySelectorAll('#bingoBoard .cell')];
+let m=c.map(x=>x.classList.contains('marked'));
+let lines=[[0,1,2,3,4],[5,6,7,8,9],[10,11,12,13,14],[15,16,17,18,19],[20,21,22,23,24],[0,5,10,15,20],[1,6,11,16,21],[2,7,12,17,22],[3,8,13,18,23],[4,9,14,19,24],[0,6,12,18,24],[4,8,12,16,20]];
+document.getElementById('bingoMessage').textContent=lines.some(l=>l.every(i=>m[i]))?'🎉 BINGO!':'Keep playing!';
 }
 
 /* DAMA */
 let dama=[],turn='R',selected=null;
 function resetDama(){
 dama=Array(64).fill('');
-for(let r=0;r<3;r++)for(let c=0;c<8;c++)if((r+c)%2===1)dama[r*8+c]='B';
-for(let r=5;r<8;r++)for(let c=0;c<8;c++)if((r+c)%2===1)dama[r*8+c]='R';
+for(let r=0;r<3;r++)for(let c=0;c<8;c++)if((r+c)%2)dama[r*8+c]='B';
+for(let r=5;r<8;r++)for(let c=0;c<8;c++)if((r+c)%2)dama[r*8+c]='R';
 turn='R';selected=null;drawDama();
 }
 function drawDama(){
 document.getElementById('damaTurn').textContent=(turn==='R'?'Red':'Black')+"'s turn";
-let board=document.getElementById('damaBoard');board.innerHTML='';
+let b=document.getElementById('damaBoard');b.innerHTML='';
 dama.forEach((p,i)=>{
 let s=document.createElement('div');
 s.className='square '+((Math.floor(i/8)+i%8)%2?'dark':'');
-if(p)s.textContent=p==='R'?'🔴':p==='B'?'⚫':p==='RK'?'🔴👑':'⚫👑';
+s.textContent=p==='R'?'🔴':p==='B'?'⚫':p==='RK'?'👑':'';
 if(i===selected)s.classList.add('selected');
-s.onclick=()=>clickDama(i);
-board.appendChild(s);
+s.onclick=()=>clickDama(i);b.appendChild(s);
 });
 }
 function clickDama(i){
@@ -154,56 +210,138 @@ if(selected===null){
 if(dama[i]&&dama[i][0]===turn){selected=i;drawDama();}
 return;
 }
-let a=selected,b=i;
-let ar=Math.floor(a/8),ac=a%8,br=Math.floor(b/8),bc=b%8;
-let piece=dama[a],enemy=turn==='R'?'B':'R';
-let dr=br-ar,dc=bc-ac;
-let valid=Math.abs(dc)===1&&Math.abs(dr)===1&&!dama[b];
-if(Math.abs(dc)===2&&Math.abs(dr)===2&&!dama[b]){
-let mid=(ar+br)/2*8+(ac+bc)/2;
+let a=selected,ar=Math.floor(a/8),ac=a%8,br=Math.floor(i/8),bc=i%8;
+let dr=br-ar,dc=bc-ac,enemy=turn==='R'?'B':'R';
+let valid=Math.abs(dr)===1&&Math.abs(dc)===1&&!dama[i];
+if(Math.abs(dr)===2&&Math.abs(dc)===2&&!dama[i]){
+let mid=((ar+br)/2)*8+(ac+bc)/2;
 if(dama[mid]&&dama[mid][0]===enemy){dama[mid]='';valid=true;}
 }
-if(valid){
-dama[b]=piece;dama[a]='';
-if(turn==='R'&&br===0)dama[b]='RK';
-if(turn==='B'&&br===7)dama[b]='BK';
-turn=enemy;selected=null;
-}else{
-selected=null;
+if(valid){dama[i]=dama[a];dama[a]='';turn=enemy;}
+selected=null;drawDama();
 }
-drawDama();
-}
- 
+
 /* XO */
-let xoCells=Array(9).fill(''),xoPlayer='X',xoOver=false;
-function resetXO(){
-xoCells=Array(9).fill('');xoPlayer='X';xoOver=false;
-document.getElementById('xoTurn').textContent="X's turn";
-drawXO();
-}
+let xoCells=[],xoPlayer='X',xoOver=false;
+function resetXO(){xoCells=Array(9).fill('');xoPlayer='X';xoOver=false;document.getElementById('xoTurn').textContent="X's turn";drawXO();}
 function drawXO(){
-let board=document.getElementById('xoBoard');board.innerHTML='';
+let b=document.getElementById('xoBoard');b.innerHTML='';
 xoCells.forEach((v,i)=>{
-let b=document.createElement('button');
-b.className='xocell';b.textContent=v;
-b.onclick=()=>playXO(i);board.appendChild(b);
+let x=document.createElement('button');x.className='xocell';x.textContent=v;
+x.onclick=()=>playXO(i);b.appendChild(x);
 });
 }
 function playXO(i){
 if(xoCells[i]||xoOver)return;
 xoCells[i]=xoPlayer;
 let lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-let win=lines.some(l=>l.every(n=>xoCells[n]===xoPlayer));
 drawXO();
-if(win){document.getElementById('xoTurn').textContent=xoPlayer+' WINS! 🎉';xoOver=true;return;}
+if(lines.some(l=>l.every(n=>xoCells[n]===xoPlayer))){
+document.getElementById('xoTurn').textContent=xoPlayer+' WINS!';xoOver=true;return;
+}
 if(xoCells.every(Boolean)){document.getElementById('xoTurn').textContent='DRAW!';xoOver=true;return;}
 xoPlayer=xoPlayer==='X'?'O':'X';
 document.getElementById('xoTurn').textContent=xoPlayer+"'s turn";
 }
 
-newBingo();
-resetDama();
-resetXO();
+/* LUDO BOARD */
+const colours=['blue','red','green','yellow'];
+const names=['Blue','Red','Green','Yellow'];
+let ludoPieces=[],ludoTurn=0,dice=0,hasRolled=false;
+const starts=[0,13,26,39];
+
+function makeBoard(){
+let b=document.getElementById('ludoBoard');b.innerHTML='';
+for(let r=0;r<15;r++){
+for(let c=0;c<15;c++){
+let d=document.createElement('div');d.className='lcell';
+if(r<6&&c<6)d.classList.add('blue');
+else if(r<6&&c>8)d.classList.add('red');
+else if(r>8&&c<6)d.classList.add('yellow');
+else if(r>8&&c>8)d.classList.add('green');
+else d.classList.add('path');
+if(r===7&&c===7)d.classList.add('center');
+if(c===7&&r>0&&r<6)d.classList.add('laneR');
+if(c===7&&r>8&&r<14)d.classList.add('laneY');
+if(r===7&&c>0&&c<6)d.classList.add('laneB');
+if(r===7&&c>8&&c<14)d.classList.add('laneG');
+d.id='sq-'+r+'-'+c;
+b.appendChild(d);
+}
+}
+addBase(1,1,0);addBase(1,9,1);addBase(9,9,2);addBase(9,1,3);
+drawTokens();
+}
+function addBase(r,c,p){
+let d=document.createElement('div');d.className='base';
+for(let i=0;i<4;i++){
+let t=document.createElement('button');
+t.className='token '+colours[p];
+t.onclick=()=>chooseToken(p,i);
+d.appendChild(t);
+}
+document.getElementById('sq-'+r+'-'+c).appendChild(d);
+}
+function resetLudo(){
+ludoPieces=Array.from({length:4},()=>[-1,-1,-1,-1]);
+ludoTurn=0;dice=0;hasRolled=false;
+document.getElementById('diceResult').textContent='Roll the dice!';
+document.getElementById('ludoMessage').textContent='';
+makeBoard();updateLudo();
+}
+function updateLudo(){
+document.getElementById('ludoTurn').textContent=names[ludoTurn]+"'s turn";
+drawTokens();
+}
+function drawTokens(){
+document.querySelectorAll('.moving-token').forEach(x=>x.remove());
+ludoPieces.forEach((pieces,p)=>{
+pieces.forEach((pos,i)=>{
+if(pos<0)return;
+let cell=trackCell((pos+starts[p])%52);
+let el=document.createElement('button');
+el.className='token '+colours[p]+' moving-token';
+el.onclick=()=>chooseToken(p,i);
+document.getElementById('sq-'+cell[0]+'-'+cell[1]).appendChild(el);
+});
+});
+}
+function trackCell(n){
+let path=[];
+for(let c=1;c<=6;c++)path.push([6,c]);
+for(let r=5;r>=0;r--)path.push([r,6]);
+for(let r=0;r<=6;r++)path.push([r,8]);
+for(let c=9;c<=14;c++)path.push([6,c]);
+for(let r=7;r<=14;r++)path.push([r,8]);
+for(let c=9;c<=14;c++)path.push([8,c]);
+for(let r=9;r<=14;r++)path.push([8,r]);
+return path[n%path.length];
+}
+function rollDice(){
+if(hasRolled)return;
+dice=Math.floor(Math.random()*6)+1;
+hasRolled=true;
+document.getElementById('diceResult').textContent='🎲 '+dice;
+document.getElementById('ludoMessage').textContent=dice===6?'Choose a token!':'Choose a token to move.';
+}
+function chooseToken(p,i){
+if(p!==ludoTurn||!hasRolled)return;
+let pos=ludoPieces[p][i];
+if(pos===-1&&dice!==6)return;
+if(pos===-1)ludoPieces[p][i]=0;
+else ludoPieces[p][i]+=dice;
+if(ludoPieces[p][i]>=51){
+ludoPieces[p][i]=51;
+document.getElementById('ludoMessage').textContent=names[p]+' reached the finish!';
+}
+let next=(p+1)%4;
+if(dice===6)next=p;
+ludoTurn=next;hasRolled=false;
+document.getElementById('diceResult').textContent='Roll the dice!';
+updateLudo();
+}
+
+newBingo();resetDama();resetXO();resetLudo();
 </script>
 </body>
 </html>

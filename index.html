@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Habesha Games</title>
+<title>Habesha Games - Bingo</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -13,117 +13,238 @@ body {
   background: #081326;
   color: white;
   font-family: Arial, sans-serif;
+  text-align: center;
 }
 
 header {
-  text-align: center;
-  padding: 25px 10px;
   background: #10264a;
-}
-
-.logo {
-  font-size: 32px;
+  padding: 20px;
+  font-size: 25px;
   font-weight: bold;
-  color: #ffc83d;
 }
 
-.subtitle { color: #b9c9df; }
-
-.wallet {
-  margin: 18px;
-  padding: 18px;
-  background: #17345b;
-  border-radius: 15px;
-  text-align: center;
+.container {
+  max-width: 500px;
+  margin: auto;
+  padding: 15px;
 }
-
-.games {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  padding: 18px;
-}
-
-.game {
-  background: #142c4c;
-  border-radius: 16px;
-  padding: 25px 10px;
-  text-align: center;
-  border: 1px solid #29496e;
-}
-
-.icon { font-size: 42px; }
 
 button {
-  background: #ffc83d;
   border: none;
-  border-radius: 20px;
-  padding: 10px 25px;
+  padding: 13px 20px;
+  border-radius: 10px;
+  background: #e5ad36;
+  color: #081326;
+  font-size: 16px;
   font-weight: bold;
+  margin: 5px;
 }
 
-h2 { padding-left: 18px; }
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 20px;
+}
 
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #ffc83d;
+.cell {
+  background: white;
+  color: #081326;
+  border-radius: 8px;
+  padding: 15px 0;
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cell.marked {
+  background: #20bd75;
+  color: white;
+}
+
+.cell.free {
+  background: #e5ad36;
+}
+
+.called {
+  background: #10264a;
+  border-radius: 12px;
+  padding: 15px;
+  margin: 15px 0;
+  font-size: 22px;
+}
+
+.status {
+  color: #e5ad36;
+  font-weight: bold;
+  min-height: 25px;
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">🇪🇹 HABESHA GAMES</div>
-  <p class="subtitle">Play • Compete • Win</p>
-</header>
+<header>🇪🇹 HABESHA GAMES</header>
 
-<div class="wallet">
-  <h3>👛 My Wallet</h3>
-  <h2>1,000 ETB</h2>
-  <p>Demo Balance</p>
+<div class="container">
+
+<h2>🎱 BINGO</h2>
+
+<p>Room Code: <strong id="room">HB2026</strong></p>
+
+<div class="called">
+  Called Number:
+  <strong id="number">--</strong>
 </div>
 
-<h2>🎮 Choose Your Game</h2>
+<p>Numbers Called: <span id="count">0</span></p>
 
-<div class="games">
+<div class="board" id="board"></div>
 
-<div class="game">
-  <div class="icon">🎱</div>
-  <h3>BINGO</h3>
-  <button onclick="play('Bingo')">PLAY</button>
-</div>
+<h3 class="status" id="status">Ready to play?</h3>
 
-<div class="game">
-  <div class="icon">🎯</div>
-  <h3>DAMA</h3>
-  <button onclick="play('Dama')">PLAY</button>
-</div>
+<button onclick="callNumber()">Call Number</button>
+<button onclick="newGame()">New Game</button>
 
-<div class="game">
-  <div class="icon">❌⭕</div>
-  <h3>XO GAME</h3>
-  <button onclick="play('XO')">PLAY</button>
-</div>
-
-<div class="game">
-  <div class="icon">🏆</div>
-  <h3>LEADERBOARD</h3>
-  <button onclick="play('Leaderboard')">OPEN</button>
-</div>
+<p>🇪🇹 Play • Compete • Win</p>
 
 </div>
-
-<footer>
-  HABESHA GAMES 🇪🇹
-  <p>English | አማርኛ</p>
-</footer>
 
 <script>
-function play(game) {
-  alert(game + " coming soon!");
+let numbers = [];
+let called = [];
+let marked = [];
+let card = [];
+
+function makeCard() {
+  let columns = [];
+
+  for (let i = 0; i < 5; i++) {
+    let min = i * 15 + 1;
+    let max = min + 14;
+
+    let list = [];
+
+    while (list.length < 5) {
+      let n = Math.floor(Math.random() * 15) + min;
+      if (!list.includes(n)) list.push(n);
+    }
+
+    columns.push(list);
+  }
+
+  card = [];
+
+  for (let r = 0; r < 5; r++) {
+    for (let c = 0; c < 5; c++) {
+      card.push(columns[c][r]);
+    }
+  }
+
+  card[12] = "FREE";
+  marked = [12];
+
+  drawBoard();
 }
+
+function drawBoard() {
+  let board = document.getElementById("board");
+  board.innerHTML = "";
+
+  card.forEach((n, i) => {
+    let cell = document.createElement("div");
+
+    cell.className = "cell";
+
+    if (marked.includes(i)) {
+      cell.classList.add("marked");
+    }
+
+    if (n === "FREE") {
+      cell.classList.add("free");
+    }
+
+    cell.innerText = n;
+
+    cell.onclick = () => markCell(i);
+
+    board.appendChild(cell);
+  });
+}
+
+function markCell(i) {
+  if (card[i] === "FREE") return;
+
+  if (!called.includes(card[i])) {
+    document.getElementById("status").innerText =
+      "Wait until this number is called!";
+    return;
+  }
+
+  if (!marked.includes(i)) {
+    marked.push(i);
+    drawBoard();
+    checkBingo();
+  }
+}
+
+function callNumber() {
+  if (called.length === 75) {
+    document.getElementById("status").innerText =
+      "All numbers have been called!";
+    return;
+  }
+
+  let available = [];
+
+  for (let i = 1; i <= 75; i++) {
+    if (!called.includes(i)) available.push(i);
+  }
+
+  let n = available[Math.floor(Math.random() * available.length)];
+
+  called.push(n);
+
+  document.getElementById("number").innerText = n;
+  document.getElementById("count").innerText = called.length;
+  document.getElementById("status").innerText = "Find number " + n;
+
+}
+
+function checkBingo() {
+  let lines = [
+    [0,1,2,3,4],
+    [5,6,7,8,9],
+    [10,11,12,13,14],
+    [15,16,17,18,19],
+    [20,21,22,23,24],
+    [0,5,10,15,20],
+    [1,6,11,16,21],
+    [2,7,12,17,22],
+    [3,8,13,18,23],
+    [4,9,14,19,24],
+    [0,6,12,18,24],
+    [4,8,12,16,20]
+  ];
+
+  for (let line of lines) {
+    if (line.every(i => marked.includes(i))) {
+      document.getElementById("status").innerText =
+        "🎉 BINGO! YOU WIN!";
+      return;
+    }
+  }
+}
+
+function newGame() {
+  called = [];
+  document.getElementById("number").innerText = "--";
+  document.getElementById("count").innerText = "0";
+  document.getElementById("status").innerText = "New game started!";
+  makeCard();
+}
+
+makeCard();
 </script>
 
 </body>
